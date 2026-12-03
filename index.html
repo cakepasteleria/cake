@@ -90,6 +90,41 @@ header .estado.cerrado i{background:#B4432F;}
 footer{text-align:center; padding:14px 0 22px; color:var(--nuez); font-family:'Montserrat',sans-serif; font-size:10.5px; letter-spacing:.2em; text-transform:uppercase;}
 footer a{color:inherit; text-decoration:none;}
 @media (prefers-reduced-motion:reduce){ *{animation:none !important; transition:none !important;} header .logo, header h1, header p, .puerta{opacity:1; transform:none;} }
+/* NAVIDAD-COMBOS-INICIO */
+.navc{margin:0 0 26px; padding:22px 0 18px; border-radius:28px; background:linear-gradient(160deg,#7E1F22,#A32B2B 55%,#6E1B1E); color:#FAF4EC;
+  box-shadow:0 30px 60px -30px rgba(90,20,20,.7); position:relative; overflow:hidden; opacity:0; transform:translateY(24px); animation:sube .9s .35s cubic-bezier(.2,.8,.2,1) forwards;}
+.navc::before{content:''; position:absolute; inset:0; pointer-events:none; opacity:.18;
+  background:radial-gradient(circle at 12% 18%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 70% 8%,#fff 0 1.2px,transparent 2px),radial-gradient(circle at 88% 40%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 30% 60%,#fff 0 1px,transparent 2px);
+  background-size:180px 160px;}
+.navc-head{text-align:center; padding:0 18px; position:relative;}
+.navc-k{font-family:'Montserrat',sans-serif; font-size:11px; letter-spacing:.32em; text-transform:uppercase; font-weight:600; color:#F0D4AA;}
+.navc h2{font-size:clamp(34px,6vw,52px); margin:6px 0 6px; color:#FAF4EC;}
+.navc h2 em, .navc h3 em{font-style:italic; color:#F0D4AA;}
+.navc-head p{margin:0 auto; max-width:40ch; font-size:15px; color:rgba(250,244,236,.85);}
+.navc-rail{position:relative; margin-top:18px;}
+.navc-scroll{display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 18px 10px; scroll-padding-inline:18px; scrollbar-width:none; -webkit-overflow-scrolling:touch;}
+.navc-scroll::-webkit-scrollbar{display:none;}
+.navc-card{flex:0 0 min(76vw,290px); scroll-snap-align:start; background:#FAF4EC; color:var(--tostado); border-radius:22px; overflow:hidden; display:flex; flex-direction:column;
+  box-shadow:0 18px 30px -18px rgba(30,5,5,.8);}
+.navc-card img{display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; background:#E8D9C4;}
+.navc-tx{padding:14px 16px 16px; display:flex; flex-direction:column; flex:1;}
+.navc h3{font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:24px; line-height:1.05; margin:0;}
+.navc h3 em{color:#A32B2B;}
+.navc-pr{font-weight:800; font-size:20px; color:#8A2B2B; margin:6px 0 6px;}
+.navc-tx p{margin:0 0 14px; font-size:13.5px; line-height:1.4; color:var(--nuez); flex:1;}
+.navc-btn{display:block; text-align:center; text-decoration:none; padding:11px 14px; border-radius:999px; font-weight:700; font-size:14px;
+  background:linear-gradient(135deg,var(--nuez),var(--tostado)); color:var(--crema);}
+.navc-btn:active{transform:scale(.98);}
+.navc-fl{position:absolute; top:38%; z-index:2; width:42px; height:42px; border-radius:50%; border:0; cursor:pointer; font-size:26px; line-height:1;
+  background:rgba(250,244,236,.92); color:#7E1F22; box-shadow:0 8px 18px -8px rgba(0,0,0,.6); display:none;}
+.navc-fl.izq{left:8px;} .navc-fl.der{right:8px;}
+@media (hover:hover) and (min-width:720px){ .navc-fl{display:block;} }
+.navc-pasos{list-style:none; display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:12px 0 0; padding:0 14px; position:relative;}
+.navc-pasos li{display:flex; align-items:center; gap:8px; padding:7px 13px 7px 7px; border-radius:999px; background:rgba(250,244,236,.14); border:1px solid rgba(250,244,236,.25); font-size:13px;}
+.navc-pasos b{width:22px; height:22px; border-radius:50%; background:#F0D4AA; color:#7E1F22; display:grid; place-items:center; font-size:12px;}
+@media (max-width:720px){ .navc{border-radius:22px; padding-top:18px;} }
+@media (prefers-reduced-motion:reduce){ .navc{opacity:1; transform:none;} }
+/* NAVIDAD-COMBOS-FIN */
 </style>
 <template id="t-cafe">
 <meta charset="utf-8">
@@ -756,71 +791,102 @@ dialog[open]::backdrop{animation:aparece .26s ease both;}
   },
   "anuncios": [],
   "secciones": [
+    {"id": "navidad", "name": "Navidad", "icono": "caja", "nota": "Combos y pan dulces · seña 50 % · retiro desde el 15/12"},
     {"id": "bebidas", "name": "Bebidas", "icono": "taza", "nota": ""},
     {"id": "combos", "name": "Combos", "icono": "caja", "nota": ""},
     {"id": "dulces", "name": "Dulces", "icono": "cupcake", "nota": ""},
+    {"id": "saludable", "name": "Saludable", "icono": "cupcake", "nota": "Nueva línea · consultá precios por WhatsApp"},
     {"id": "salados", "name": "Salados", "icono": "croissant", "nota": ""},
     {"id": "almuerzos", "name": "Almuerzos y cenas", "icono": "cubiertos", "nota": "Consultanos la disponibilidad del día"},
     {"id": "compartir", "name": "Para compartir", "icono": "caja", "nota": ""}
   ],
   "items": [
+    {"id": "n14", "sec": "navidad", "name": "Caja navideña grande", "desc": "Pan dulce de 500 g, sidra 1888, budín chico, turrones, garrapiñada, galletitas de jengibre y copa de vidrio", "price": "$55.000", "suf": "", "photo": "fotos-cafe/navidad-caja-grande.jpeg", "off": 0, "destacado": true, "activo": true},
+    {"id": "n15", "sec": "navidad", "name": "Caja navideña mediana", "desc": "Chandon mini, mini pan dulce, budín chico y garrapiñada", "price": "$30.000", "suf": "", "photo": "fotos-cafe/navidad-caja-mediana.jpeg", "off": 0, "destacado": false, "activo": true},
+    {"id": "n16", "sec": "navidad", "name": "Bandeja navideña", "desc": "Pan dulce de 1 kg, sidra 1888, budín mediano, turrón de almendras, turrón de chocolate, garrapiñada y galletitas de jengibre, en bandeja de lata", "price": "$65.000", "suf": "", "photo": "fotos-cafe/navidad-bandeja.jpeg", "off": 0, "destacado": true, "activo": true},
+    {"id": "n17", "sec": "navidad", "name": "Bolsa navideña · frutas", "desc": "Pan dulce de frutas y frutos secos de 600 g en bolsa de tela navideña", "price": "$20.000", "suf": "", "photo": "fotos-cafe/navidad-bolsa.jpeg", "off": 0, "destacado": false, "activo": true},
+    {"id": "n18", "sec": "navidad", "name": "Bolsa navideña · chocolate", "desc": "Pan dulce de chips de chocolate de 600 g en bolsa de tela navideña", "price": "$18.000", "suf": "", "photo": "fotos-cafe/navidad-bolsa.jpeg", "off": 0, "destacado": false, "activo": true},
+    {"id": "n19", "sec": "navidad", "name": "Pan dulce de frutas", "desc": "Vainilla con frutas, glaseado y frutos secos", "price": "$21.000", "suf": "1 kg", "photo": "fotos-cafe/navidad-pan-dulce-1kg-frutas.jpeg", "off": 0, "destacado": false, "activo": true},
+    {"id": "n20", "sec": "navidad", "name": "Pan dulce de chips de chocolate", "desc": "Vainilla con chips y cobertura de chocolate", "price": "$18.000", "suf": "1 kg", "photo": "fotos-cafe/navidad-pan-dulce-1kg-chips.jpeg", "off": 0, "destacado": false, "activo": true},
+    {"id": "n21", "sec": "navidad", "name": "Pan dulce de frutas", "desc": "Vainilla con frutas, glaseado y frutos secos", "price": "$11.800", "suf": "600 g", "photo": "fotos-cafe/navidad-pan-dulce-600-frutas.jpeg", "off": 0, "destacado": false, "activo": true},
+    {"id": "n22", "sec": "navidad", "name": "Pan dulce de chips de chocolate", "desc": "Vainilla con chips y cobertura de chocolate", "price": "$9.500", "suf": "600 g", "photo": "fotos-cafe/navidad-pan-dulce-600-chips.jpeg", "off": 0, "destacado": false, "activo": true},
+    {"id": "n01", "sec": "navidad", "name": "Mini pan dulce", "desc": "Vainilla con chips y cobertura de chocolate · Vainilla con frutas, glaseado y frutos secos", "price": "$4.000", "suf": "", "photo": "fotos-cafe/navidad-mini-pan-dulce.jpeg", "opciones": ["Chips de chocolate", "Frutas y frutos secos"], "off": 0, "destacado": false, "activo": true},
+    {"id": "n02", "sec": "navidad", "name": "Pan dulce", "desc": "Vainilla con chips y cobertura de chocolate · Vainilla con frutas, glaseado y frutos secos", "price": "$6.000", "suf": "250 g", "photo": "fotos-cafe/navidad-pan-dulce-250.jpeg", "opciones": ["Chips de chocolate", "Frutas y frutos secos"], "off": 0, "destacado": false, "activo": true},
+    {"id": "n03", "sec": "navidad", "name": "Caja de mini pan dulces", "desc": "Para regalar o para la mesa de Nochebuena", "price": "$45.000", "suf": "× 12", "photo": "fotos-cafe/navidad-caja-mini-pan-dulces.jpeg", "off": 0, "destacado": false, "activo": true},
+    {"id": "n04", "sec": "navidad", "name": "Budín inglés chico", "desc": "Frutas humedecidas en licor, frutos secos, jengibre, nuez moscada, canela y vainilla", "price": "$9.000", "suf": "", "photo": "", "off": 0, "destacado": false, "activo": true},
+    {"id": "n05", "sec": "navidad", "name": "Budín inglés porción", "desc": "", "price": "$5.000", "suf": "", "photo": "", "off": 0, "destacado": false, "activo": true},
+    {"id": "n06", "sec": "navidad", "name": "Lata Árbol", "desc": "Galletitas navideñas surtidas", "price": "$30.000", "suf": "320 g", "photo": "fotos-cafe/navidad-lata-arbol.jpeg", "off": 0, "destacado": false, "activo": true},
+    {"id": "n07", "sec": "navidad", "name": "Lata Papá Noel", "desc": "Galletitas navideñas surtidas", "price": "$27.000", "suf": "200 g", "photo": "fotos-cafe/navidad-lata-papa-noel.jpeg", "off": 0, "destacado": false, "activo": true},
+    {"id": "n08", "sec": "navidad", "name": "Lata navideña", "desc": "Galletitas navideñas surtidas", "price": "$25.000", "suf": "265 g", "photo": "fotos-cafe/navidad-lata-roja.jpeg", "off": 0, "destacado": false, "activo": true},
+    {"id": "n09", "sec": "navidad", "name": "Galletitas de jengibre y especias", "desc": "Bolsita", "price": "$4.000", "suf": "× 3", "photo": "fotos-cafe/navidad-galletitas-jengibre.jpeg", "off": 0, "destacado": false, "activo": true},
+    {"id": "n10", "sec": "navidad", "name": "Garrapiñada clásica", "desc": "Maní y ralladura de naranja", "price": "$3.000", "suf": "110 g", "photo": "fotos-cafe/navidad-garrapinada-clasica.jpeg", "off": 0, "destacado": false, "activo": true},
+    {"id": "n11", "sec": "navidad", "name": "Garrapiñada premium", "desc": "Castañas, almendras y nueces, con naranja y canela", "price": "$5.000", "suf": "110 g", "photo": "fotos-cafe/navidad-garrapinada-premium.jpeg", "off": 0, "destacado": false, "activo": true},
+    {"id": "n12", "sec": "navidad", "name": "Turrón de almendras", "desc": "Trozos de almendra con caramelo", "price": "$5.000", "suf": "100 g", "photo": "fotos-cafe/navidad-turron-almendras.jpeg", "off": 0, "destacado": false, "activo": true},
+    {"id": "n13", "sec": "navidad", "name": "Turrón de chocolate", "desc": "Chocolate semiamargo con castañas, almendras y nueces", "price": "$5.000", "suf": "100 g", "photo": "fotos-cafe/navidad-turron-chocolate.jpeg", "off": 0, "destacado": false, "activo": true},
+
+    {"id": "h01", "sec": "saludable", "name": "Barritas de cereal", "desc": "Con chocolate y pistacho", "price": "Consultar", "suf": "", "photo": "fotos-cafe/saludable-barritas.jpeg", "off": 0, "destacado": false, "activo": true},
+    {"id": "h02", "sec": "saludable", "name": "Cookies de avena", "desc": "Con chips de chocolate", "price": "Consultar", "suf": "", "photo": "fotos-cafe/saludable-cookies.jpeg", "off": 0, "destacado": false, "activo": true},
+    {"id": "h03", "sec": "saludable", "name": "Galletitas de semillas", "desc": "Cacao · Clásicas", "price": "Consultar", "suf": "", "photo": "fotos-cafe/saludable-semillas.jpeg", "opciones": ["Cacao", "Clásicas"], "off": 0, "destacado": false, "activo": true},
+    {"id": "h04", "sec": "saludable", "name": "Pepas de avena", "desc": "Con dulce", "price": "Consultar", "suf": "", "photo": "fotos-cafe/saludable-pepas.jpeg", "off": 0, "destacado": false, "activo": true},
+
     {"id": "k01", "sec": "combos", "name": "Café + chipá", "desc": "Elegí tu café", "price": "$6.500", "suf": "", "photo": "fotos-cafe/combo%20cafe%20%2B%20chipa%20baston.jpeg", "opciones": ["Capuchino", "Americano", "Cortado", "Con leche"], "off": 0, "destacado": true, "activo": true},
     {"id": "k02", "sec": "combos", "name": "Café + 2 medialunas", "desc": "Elegí tu café", "price": "$7.000", "suf": "", "photo": "fotos-cafe/medialunas.jpeg", "opciones": ["Capuchino", "Americano", "Cortado", "Con leche"], "off": 0, "destacado": false, "activo": true},
     {"id": "k03", "sec": "combos", "name": "Jugo + tostado", "desc": "Jugo de naranja exprimido", "price": "$12.000", "suf": "", "photo": "fotos-cafe/tostal%20de%20jamon%20y%20queso.jpeg", "off": 0, "destacado": false, "activo": true},
     {"id": "k04", "sec": "combos", "name": "Jugo + chipá", "desc": "Jugo de naranja exprimido", "price": "$8.000", "suf": "", "photo": "", "off": 0, "destacado": false, "activo": true},
 
     {"id": "d01", "sec": "dulces", "name": "Alfajores sueltos", "desc": "Chocolate negro · Maizena", "price": "$3.000", "suf": "", "photo": "fotos-cafe/alfajores%20sueltos.jpeg", "opciones": ["Chocolate negro", "Maizena"], "off": 0, "destacado": false, "activo": true},
-    {"id": "d02", "sec": "dulces", "name": "Alfajores artesanales", "desc": "Nutella · Block · Bon o bon · Nuez · Pistacho", "price": "$5.500", "suf": "", "photos": ["fotos-cafe/alfajor%20artesanal%202.jpeg", "fotos-cafe/alfajor%20artesanal%203.jpeg", "fotos-cafe/alfajor%20artesanal%204.jpeg", "fotos-cafe/alfajor%20artesanal%205.jpeg", "fotos-cafe/lfajor%20artesanal.jpeg"], "opciones": ["Nutella", "Block", "Bon o bon", "Nuez", "Pistacho"], "off": 0, "destacado": true, "activo": true},
+    {"id": "d02", "sec": "dulces", "name": "Alfajores artesanales", "desc": "Nutella · Block · Bon o bon · Nuez · Pistacho", "price": "$6.000", "suf": "", "photos": ["fotos-cafe/alfajor%20artesanal%202.jpeg", "fotos-cafe/alfajor%20artesanal%203.jpeg", "fotos-cafe/alfajor%20artesanal%204.jpeg", "fotos-cafe/alfajor%20artesanal%205.jpeg", "fotos-cafe/lfajor%20artesanal.jpeg"], "opciones": ["Nutella", "Block", "Bon o bon", "Nuez", "Pistacho"], "off": 0, "destacado": true, "activo": true},
     {"id": "d03", "sec": "dulces", "name": "Caja de alfajores", "desc": "Chips · Chocolate negro · Maizena", "price": "$10.000", "suf": "× 6", "photo": "fotos-cafe/Alfajores.jpeg", "opciones": ["Chips", "Chocolate negro", "Maizena", "Surtidos"], "off": 0, "destacado": false, "activo": true},
-    {"id": "d04", "sec": "dulces", "name": "Budín porción", "desc": "Mandarina · Limón · Naranja · Cacao · Banana con dulce de leche", "price": "$4.000", "suf": "", "photo": "fotos-cafe/Bud%C3%ADn%20porci%C3%B3n.jpeg", "opciones": ["Mandarina", "Limón", "Naranja", "Cacao", "Banana con dulce de leche"], "off": 0, "destacado": false, "activo": true},
-    {"id": "d05", "sec": "dulces", "name": "Budín mediano", "desc": "Mandarina · Limón · Naranja · Cacao · Banana con dulce de leche", "price": "$9.000", "suf": "", "photo": "fotos-cafe/Bud%C3%ADn%20individual.jpeg", "opciones": ["Mandarina", "Limón", "Naranja", "Cacao", "Banana con dulce de leche"], "off": 0, "destacado": false, "activo": true},
-    {"id": "d06", "sec": "dulces", "name": "Budín XL", "desc": "Llevando 2, $25.000 · Mandarina · Limón · Naranja · Cacao · Banana con dulce de leche", "price": "$15.000", "suf": "", "photo": "fotos-cafe/Bud%C3%ADn%20individual.jpeg", "opciones": ["Mandarina", "Limón", "Naranja", "Cacao", "Banana con dulce de leche"], "off": 0, "destacado": false, "activo": true},
-    {"id": "d07", "sec": "dulces", "name": "Galletas artesanales", "desc": "New York · Nutella y Oreo · Pistacho · Red velvet", "price": "$5.000", "suf": "", "photo": "fotos-cafe/galletas.jpeg", "opciones": ["New York", "Nutella y Oreo", "Pistacho", "Red velvet"], "off": 0, "destacado": true, "activo": true},
-    {"id": "d08", "sec": "dulces", "name": "Pastafrolas", "desc": "Batata · Membrillo", "price": "$6.000", "suf": "", "photo": "fotos-cafe/pastafrola.jpeg", "opciones": ["Batata", "Membrillo"], "off": 0, "destacado": false, "activo": true},
-    {"id": "d09", "sec": "dulces", "name": "Cuadrado de brownie", "desc": "Brownie clásico", "price": "$7.500", "suf": "", "photo": "", "off": 0, "destacado": false, "activo": true},
-    {"id": "d11", "sec": "dulces", "name": "Cuadrado de lemonie", "desc": "Lemonies", "price": "$7.500", "suf": "", "photo": "", "off": 0, "destacado": false, "activo": true},
-    {"id": "d15", "sec": "dulces", "name": "Donitas", "desc": "", "price": "$4.000", "suf": "× 2", "photo": "fotos-cafe/donas.jpeg", "off": 0, "destacado": false, "activo": true},
-    {"id": "d16", "sec": "dulces", "name": "Masitas secas", "desc": "", "price": "$5.000", "suf": "100 g", "photo": "fotos-cafe/masitas%20secas.jpeg", "off": 0, "destacado": false, "activo": true},
+    {"id": "d22", "sec": "dulces", "name": "Pote de alfajores", "desc": "Chips · Chocolate negro · Maizena", "price": "$9.500", "suf": "× 6", "photo": "fotos-cafe/alfajores%20sueltos.jpeg", "opciones": ["Chips", "Chocolate negro", "Maizena", "Surtidos"], "off": 0, "destacado": false, "activo": true},
+    {"id": "d04", "sec": "dulces", "name": "Porción de budín", "desc": "Mandarina · Limón · Naranja · Cacao · Banana con dulce de leche", "price": "$5.500", "suf": "", "photo": "fotos-cafe/Bud%C3%ADn%20porci%C3%B3n.jpeg", "opciones": ["Mandarina", "Limón", "Naranja", "Cacao", "Banana con dulce de leche"], "off": 0, "destacado": false, "activo": true},
+    {"id": "d05", "sec": "compartir", "name": "Budín mediano", "desc": "Mandarina · Limón · Naranja · Cacao · Banana con dulce de leche", "price": "$9.800", "suf": "", "photo": "fotos-cafe/Bud%C3%ADn%20individual.jpeg", "opciones": ["Mandarina", "Limón", "Naranja", "Cacao", "Banana con dulce de leche"], "off": 0, "destacado": false, "activo": true},
+    {"id": "d06", "sec": "compartir", "name": "Budín XL", "desc": "Llevando 2, $25.000 · Mandarina · Limón · Naranja · Cacao · Banana con dulce de leche", "price": "$18.000", "suf": "", "photo": "fotos-cafe/Bud%C3%ADn%20individual.jpeg", "opciones": ["Mandarina", "Limón", "Naranja", "Cacao", "Banana con dulce de leche"], "off": 0, "destacado": false, "activo": true},
+    {"id": "d07", "sec": "dulces", "name": "Galletas artesanales", "desc": "New York · Nutella y Oreo · Pistacho · Red velvet", "price": "$6.500", "suf": "", "photo": "fotos-cafe/galletas.jpeg", "opciones": ["New York", "Nutella y Oreo", "Pistacho", "Red velvet"], "off": 0, "destacado": true, "activo": true},
+    {"id": "d08", "sec": "dulces", "name": "Pastafrolas", "desc": "Batata · Membrillo", "price": "$7.000", "suf": "", "photo": "fotos-cafe/pastafrola.jpeg", "opciones": ["Batata", "Membrillo"], "off": 0, "destacado": false, "activo": true},
+    {"id": "d09", "sec": "dulces", "name": "Cuadrado de brownie", "desc": "Brownie clásico", "price": "$12.000", "suf": "", "photo": "", "off": 0, "destacado": false, "activo": true},
+    {"id": "d11", "sec": "dulces", "name": "Cuadrado de lemonie", "desc": "Lemonies", "price": "$8.300", "suf": "", "photo": "", "off": 0, "destacado": false, "activo": true},
+    {"id": "d15", "sec": "dulces", "name": "Donitas", "desc": "", "price": "$5.000", "suf": "× 2", "photo": "fotos-cafe/donas.jpeg", "off": 0, "destacado": false, "activo": true},
+    {"id": "d16", "sec": "dulces", "name": "Masitas secas", "desc": "", "price": "$7.000", "suf": "100 g", "photo": "fotos-cafe/masitas%20secas.jpeg", "off": 0, "destacado": false, "activo": true},
     {"id": "d21", "sec": "dulces", "name": "Masitas de manteca", "desc": "", "price": "$8.000", "suf": "250 g", "photo": "fotos-cafe/masitas%20secas.jpeg", "off": 0, "destacado": false, "activo": true},
-    {"id": "d17", "sec": "dulces", "name": "Pepas", "desc": "", "price": "$5.000", "suf": "100 g", "photo": "fotos-cafe/pepas.jpeg", "off": 0, "destacado": false, "activo": true},
-    {"id": "d18", "sec": "dulces", "name": "Pepas integrales", "desc": "", "price": "$5.500", "suf": "100 g", "photo": "", "off": 0, "destacado": false, "activo": true},
-    {"id": "d19", "sec": "dulces", "name": "Medialuna dulce", "desc": "", "price": "$2.000", "suf": "", "photo": "fotos-cafe/medialunas.jpeg", "off": 0, "destacado": false, "activo": true},
+    {"id": "d17", "sec": "dulces", "name": "Pepas", "desc": "", "price": "$6.000", "suf": "100 g", "photo": "fotos-cafe/pepas.jpeg", "off": 0, "destacado": false, "activo": true},
+    {"id": "d18", "sec": "dulces", "name": "Pepas integrales", "desc": "", "price": "$6.000", "suf": "× 6", "photo": "", "off": 0, "destacado": false, "activo": true},
+    {"id": "d19", "sec": "dulces", "name": "Medialuna dulce", "desc": "", "price": "$2.500", "suf": "", "photo": "fotos-cafe/medialunas.jpeg", "off": 0, "destacado": false, "activo": true},
     {"id": "d20", "sec": "dulces", "name": "Medialuna con dulce de leche", "desc": "", "price": "$2.500", "suf": "", "photo": "", "off": 0, "destacado": false, "activo": true},
 
-    {"id": "d13", "sec": "dulces", "name": "Tarta clásica", "desc": "Individual · Ricota · Coco y dulce de leche · Havannet", "price": "$7.500", "suf": "", "photos": ["fotos-cafe/tarta%20clasica.jpeg", "fotos-cafe/tarta%20clasica%202.jpeg", "fotos-cafe/tarta%20clasica%20%282%29.jpeg"], "opciones": ["Ricota", "Coco y dulce de leche", "Havannet"], "off": 0, "destacado": false, "activo": true},
-    {"id": "d10", "sec": "dulces", "name": "Tarta postre", "desc": "Individual · Brownie con frutos rojos · Nutella y kinder · Pistacho", "price": "$10.000", "suf": "", "photos": ["fotos-cafe/Postre%20brownie.jpeg", "fotos-cafe/tarta%20de%20pistachos.jpeg"], "opciones": ["Brownie con frutos rojos", "Nutella y kinder", "Pistacho"], "off": 0, "destacado": false, "activo": true},
+    {"id": "d13", "sec": "dulces", "name": "Tarta clásica", "desc": "Individual · Ricota · Coco y dulce de leche · Havannet", "price": "$9.000", "suf": "", "photos": ["fotos-cafe/tarta%20clasica.jpeg", "fotos-cafe/tarta%20clasica%202.jpeg", "fotos-cafe/tarta%20clasica%20%282%29.jpeg"], "opciones": ["Ricota", "Coco y dulce de leche", "Havannet"], "off": 0, "destacado": false, "activo": true},
+    {"id": "d10", "sec": "dulces", "name": "Tarta postre", "desc": "Individual · Brownie con frutos rojos · Nutella y kinder · Pistacho", "price": "$12.000", "suf": "", "photos": ["fotos-cafe/Postre%20brownie.jpeg", "fotos-cafe/tarta%20de%20pistachos.jpeg"], "opciones": ["Brownie con frutos rojos", "Nutella y kinder", "Pistacho"], "off": 0, "destacado": false, "activo": true},
     {"id": "d12", "sec": "dulces", "name": "Cheesecake", "desc": "New York · Pistacho", "price": "$12.000", "suf": "", "photo": "", "opciones": ["New York", "Pistacho"], "off": 0, "destacado": true, "activo": true},
 
-    {"id": "s01", "sec": "salados", "name": "Medialunas saladas", "desc": "", "price": "$2.000", "suf": "", "photo": "fotos-cafe/medialunas%20saladas.jpeg", "off": 0, "destacado": false, "activo": true},
+    {"id": "s01", "sec": "salados", "name": "Medialunas saladas", "desc": "", "price": "$2.500", "suf": "", "photo": "fotos-cafe/medialunas%20saladas.jpeg", "off": 0, "destacado": false, "activo": true},
     {"id": "s02", "sec": "salados", "name": "Medialunas de jamón y queso", "desc": "", "price": "$2.500", "suf": "", "photo": "fotos-cafe/medialunas%20saladas.jpeg", "off": 0, "destacado": false, "activo": true},
     {"id": "s07", "sec": "salados", "name": "Croissant de jamón y queso", "desc": "", "price": "$9.000", "suf": "", "photo": "fotos-cafe/croissant.jpeg", "off": 0, "destacado": false, "activo": true},
-    {"id": "s03", "sec": "salados", "name": "Chipá porción", "desc": "", "price": "$3.500", "suf": "", "photo": "", "off": 0, "destacado": false, "activo": true},
-    {"id": "s08", "sec": "salados", "name": "Chipá bastón", "desc": "", "price": "$3.000", "suf": "", "photo": "", "off": 0, "destacado": false, "activo": true},
-    {"id": "s04", "sec": "salados", "name": "Scon de queso", "desc": "Provolone", "price": "$3.500", "suf": "× 3", "photo": "", "off": 0, "destacado": false, "activo": true},
-    {"id": "s05", "sec": "salados", "name": "Tostado en pan lactal", "desc": "", "price": "$4.000", "suf": "", "photo": "fotos-cafe/tostado%20en%20pan%20lactal.jpeg", "off": 0, "destacado": false, "activo": true},
-    {"id": "s06", "sec": "salados", "name": "Tostado en ciabatta", "desc": "", "price": "$8.000", "suf": "", "photo": "fotos-cafe/tostal%20de%20jamon%20y%20queso.jpeg", "off": 0, "destacado": true, "activo": true},
+    {"id": "s03", "sec": "salados", "name": "Chipá porción", "desc": "", "price": "$4.000", "suf": "", "photo": "", "off": 0, "destacado": false, "activo": true},
+    {"id": "s08", "sec": "salados", "name": "Chipá bastón", "desc": "", "price": "$3.500", "suf": "", "photo": "", "off": 0, "destacado": false, "activo": true},
+    {"id": "s04", "sec": "salados", "name": "Scon de queso", "desc": "Provolone", "price": "$4.000", "suf": "× 3", "photo": "", "off": 0, "destacado": false, "activo": true},
+    {"id": "s05", "sec": "salados", "name": "Tostado en pan lactal", "desc": "", "price": "$5.000", "suf": "", "photo": "fotos-cafe/tostado%20en%20pan%20lactal.jpeg", "off": 0, "destacado": false, "activo": true},
+    {"id": "s06", "sec": "salados", "name": "Tostado en ciabatta", "desc": "", "price": "$9.000", "suf": "", "photo": "fotos-cafe/tostal%20de%20jamon%20y%20queso.jpeg", "off": 0, "destacado": true, "activo": true},
 
     {"id": "a01", "sec": "almuerzos", "name": "Sándwich de milanesa", "desc": "Con jamón y queso", "price": "$12.000", "suf": "", "photo": "", "off": 0, "destacado": false, "activo": true},
-    {"id": "a02", "sec": "almuerzos", "name": "Empanadas", "desc": "Carne · Jamón y muzzarella · Espinaca · Pollo", "price": "$7.000", "suf": "× 3", "photo": "", "opciones": ["Carne", "Jamón y muzzarella", "Espinaca", "Pollo", "Surtidas"], "off": 0, "destacado": false, "activo": true},
+    {"id": "a02", "sec": "almuerzos", "name": "Empanadas", "desc": "Carne · Jamón y muzzarella · Espinaca · Pollo", "price": "$8.500", "suf": "× 3", "photo": "", "opciones": ["Carne", "Jamón y muzzarella", "Espinaca", "Pollo", "Surtidas"], "off": 0, "destacado": false, "activo": true},
     {"id": "a03", "sec": "almuerzos", "name": "Empanadas", "desc": "Carne · Jamón y muzzarella · Espinaca · Pollo", "price": "$12.000", "suf": "× 6", "photo": "", "opciones": ["Carne", "Jamón y muzzarella", "Espinaca", "Pollo", "Surtidas"], "off": 0, "destacado": false, "activo": true},
 
     {"id": "c01", "sec": "compartir", "name": "Box grande", "desc": "Con sticker", "price": "$14.000", "suf": "", "photo": "", "off": 0, "destacado": false, "activo": false},
     {"id": "c02", "sec": "compartir", "name": "Box mediano", "desc": "Con sticker", "price": "$10.000", "suf": "", "photo": "", "off": 0, "destacado": false, "activo": false},
-    {"id": "c03", "sec": "compartir", "name": "Pastafrola grande", "desc": "Membrillo · Batata", "price": "$13.000", "suf": "", "photo": "", "opciones": ["Membrillo", "Batata"], "off": 0, "destacado": false, "activo": true},
-    {"id": "c04", "sec": "compartir", "name": "Tarta mediana dulce", "desc": "", "price": "$12.000", "suf": "", "photo": "", "off": 0, "destacado": false, "activo": true},
+    {"id": "c03", "sec": "compartir", "name": "Pastafrola grande", "desc": "Membrillo · Batata", "price": "$15.000", "suf": "", "photo": "", "opciones": ["Membrillo", "Batata"], "off": 0, "destacado": false, "activo": true},
+    {"id": "c04", "sec": "compartir", "name": "Tarta mediana dulce", "desc": "", "price": "$12.000", "suf": "", "photo": "", "off": 0, "destacado": false, "activo": false},
     {"id": "c05", "sec": "compartir", "name": "Box popurrí", "desc": "Surtido de la vitrina, para compartir", "price": "$13.000", "suf": "", "photo": "", "off": 0, "destacado": true, "activo": true},
 
-    {"id": "b01", "sec": "bebidas", "name": "Café", "desc": "Americano · Cortado · Con leche · Capuchino", "price": "$4.000", "suf": "", "photo": "", "opciones": ["Americano", "Cortado", "Con leche", "Capuchino"], "off": 0, "destacado": true, "activo": true},
+    {"id": "b01", "sec": "bebidas", "name": "Café", "desc": "Americano · Cortado · Con leche · Capuchino", "price": "$4.500", "suf": "", "photo": "", "opciones": ["Americano", "Cortado", "Con leche", "Capuchino"], "off": 0, "destacado": true, "activo": true},
     {"id": "b02", "sec": "bebidas", "name": "Chocolate caliente", "desc": "", "price": "$5.000", "suf": "", "photo": "", "off": 0, "destacado": false, "activo": true},
     {"id": "b06", "sec": "bebidas", "name": "Submarino", "desc": "Leche y barrita", "price": "$6.500", "suf": "", "photo": "", "off": 0, "destacado": false, "activo": true},
-    {"id": "b07", "sec": "bebidas", "name": "Infusiones", "desc": "Té negro, verde o frutos rojos · Mate cocido · Con leche $3.500", "price": "$3.000", "suf": "", "photo": "", "opciones": ["Té negro", "Té verde", "Té de frutos rojos", "Mate cocido", "Té con leche", "Mate cocido con leche"], "off": 0, "destacado": false, "activo": true},
-    {"id": "b09", "sec": "bebidas", "name": "Ice latte", "desc": "Café frío con leche", "price": "$5.000", "suf": "", "photo": "", "off": 0, "destacado": false, "activo": true},
-    {"id": "b03", "sec": "bebidas", "name": "Jugo de naranja", "desc": "Exprimido al momento", "price": "$5.000", "suf": "", "photo": "", "off": 0, "destacado": false, "activo": true},
-    {"id": "b10", "sec": "bebidas", "name": "Licuado", "desc": "Banana · Frutilla · Durazno", "price": "$5.500", "suf": "", "photo": "", "opciones": ["Banana", "Frutilla", "Durazno"], "off": 0, "destacado": false, "activo": true},
+    {"id": "b07", "sec": "bebidas", "name": "Infusiones", "desc": "Té negro, verde o frutos rojos · Mate cocido · Con leche $3.500", "price": "$4.000", "suf": "", "photo": "", "opciones": ["Té negro", "Té verde", "Té de frutos rojos", "Mate cocido", "Té con leche", "Mate cocido con leche"], "off": 0, "destacado": false, "activo": true},
+    {"id": "b09", "sec": "bebidas", "name": "Ice latte", "desc": "Café frío con leche", "price": "$6.000", "suf": "", "photo": "", "off": 0, "destacado": false, "activo": true},
+    {"id": "b03", "sec": "bebidas", "name": "Jugo de naranja", "desc": "Exprimido al momento", "price": "$4.500", "suf": "", "photo": "", "off": 0, "destacado": false, "activo": true},
+    {"id": "b10", "sec": "bebidas", "name": "Licuado", "desc": "Banana · Frutilla · Durazno", "price": "$7.000", "suf": "", "photo": "", "opciones": ["Banana", "Frutilla", "Durazno"], "off": 0, "destacado": false, "activo": true},
     {"id": "b04", "sec": "bebidas", "name": "Jugo en caja", "desc": "", "price": "$2.800", "suf": "", "photo": "", "off": 0, "destacado": false, "activo": true},
     {"id": "b05", "sec": "bebidas", "name": "Gaseosa", "desc": "", "price": "$2.800", "suf": "", "photo": "", "off": 0, "destacado": false, "activo": true},
     {"id": "b11", "sec": "bebidas", "name": "Agua mineral chica", "desc": "", "price": "$2.800", "suf": "", "photo": "", "off": 0, "destacado": false, "activo": true},
-    {"id": "b12", "sec": "bebidas", "name": "Agua mineral grande", "desc": "1,5 litro", "price": "$3.600", "suf": "", "photo": "", "off": 0, "destacado": false, "activo": true}
+    {"id": "b12", "sec": "bebidas", "name": "Agua mineral grande", "desc": "1,5 litro", "price": "$5.000", "suf": "", "photo": "", "off": 0, "destacado": false, "activo": true}
   ]
 }
 </script>
@@ -1535,7 +1601,7 @@ function chispasDesde(el, grande){
    5a · DIBUJOS DE CANVA: chips, secciones, productos sin foto y fondo
    ========================================================================= */
 /* el dibujo de cada chip (carpeta iconos, hechos en Canva) */
-var ICONO_CHIP = { '':'cafe-llevar', promo:'pastafrola', combos:'cafe-chipa', dulces:'alfajor',
+var ICONO_CHIP = { '':'cafe-llevar', promo:'pastafrola', navidad:'navidad', saludable:'galletas', combos:'cafe-chipa', dulces:'alfajor',
   tartas:'tarta-clasica', salados:'croissant', almuerzos:'sandwich-milanesa', compartir:'box', bebidas:'capuchino' };
 function iconoCat(id){
   return '<img class="cat-ico" src="iconos/' + (ICONO_CHIP[id] || ICONO_CHIP['']) + '.png" alt="" onerror="this.remove()">';
@@ -2304,6 +2370,82 @@ if(USAR_BASE){
 
 })();
 </script>
+
+<!-- NAVIDAD-INICIO · banner, luces y nieve de Navidad. Para sacarlo en enero: borrar desde esta línea hasta NAVIDAD-FIN (el bloque está 3 veces: inicio, café y tortas) -->
+<style>
+#nav-banner{display:flex; align-items:center; justify-content:center; gap:6px 12px; flex-wrap:wrap; flex:none; padding:9px 14px; position:relative; z-index:40;
+  background:linear-gradient(90deg,#7E1F22,#A32B2B 50%,#7E1F22); color:#FAF4EC; text-decoration:none; text-align:center;
+  font:600 11.5px/1.3 'Montserrat',system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase; box-shadow:0 8px 20px -12px rgba(58,20,20,.8);}
+#nav-banner img{width:28px; height:28px; object-fit:contain; animation:nav-mece 2.8s ease-in-out infinite alternate;}
+#nav-banner b{font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:18px; letter-spacing:0; text-transform:none; color:#F0D4AA; margin-right:4px;}
+#nav-banner .nav-ir{background:#F0D4AA; color:#7E1F22; border-radius:999px; padding:5px 13px; font-size:10.5px; letter-spacing:.1em; font-weight:700; position:relative; overflow:hidden;}
+#nav-banner .nav-ir::after{content:''; position:absolute; inset:0; background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.7) 50%,transparent 70%); transform:translateX(-130%); animation:nav-brillo 3.6s ease-in-out infinite;}
+#nav-luces{display:flex; justify-content:space-around; align-items:flex-start; height:18px; margin-bottom:-18px; flex:none; position:relative; z-index:39; pointer-events:none;
+  border-top:1.5px solid rgba(58,46,36,.4);}
+#nav-luces i{width:8px; height:11px; margin-top:2px; border-radius:50% 50% 50% 50%/38% 38% 62% 62%; background:var(--c); box-shadow:0 0 9px 2px var(--c);
+  animation:nav-titila 1.7s ease-in-out var(--r,0s) infinite alternate;}
+#nav-nieve{position:fixed; inset:0; z-index:55; pointer-events:none; overflow:hidden;}
+#nav-nieve i{position:absolute; top:-16px; left:var(--x); width:var(--s); height:var(--s); border-radius:50%; background:var(--c,#fff); opacity:var(--o);
+  box-shadow:0 1px 3px rgba(58,46,36,.32); animation:nav-cae var(--d) linear var(--r) infinite; will-change:transform;}
+section#s-navidad .cat-head h2{color:#8A2B2B;}
+@keyframes nav-cae{ from{transform:translate3d(0,-20px,0);} to{transform:translate3d(var(--dx),106vh,0);} }
+@keyframes nav-titila{ from{opacity:.35; filter:brightness(.8);} to{opacity:1; filter:brightness(1.25);} }
+@keyframes nav-mece{ from{transform:rotate(-9deg);} to{transform:rotate(9deg);} }
+@keyframes nav-brillo{ 0%,55%{transform:translateX(-130%);} 100%{transform:translateX(130%);} }
+@media (max-width:520px){ #nav-banner{font-size:10px; padding:8px 10px; gap:5px 8px;} #nav-banner b{font-size:16px;} #nav-banner img{width:24px; height:24px;} }
+@media (prefers-reduced-motion:reduce){ #nav-nieve{display:none;} #nav-banner img, #nav-banner .nav-ir::after, #nav-luces i{animation:none;} }
+@media print{ #nav-banner, #nav-luces, #nav-nieve{display:none !important;} }
+</style>
+<script>
+(function(){
+  if(document.getElementById('nav-banner')) return;
+  function vista(){ return window.CAKE_VISTA || 'inicio'; }
+  function irNavidad(){
+    var n = 0;
+    (function buscar(){
+      var s = document.getElementById('s-navidad');
+      if(s){ var hd = document.querySelector('header.top'), fl = document.querySelector('.filtros');
+        var off = (hd ? hd.getBoundingClientRect().height : 60) + (fl ? fl.offsetHeight : 100) + 22;
+        window.scrollTo({ top: s.getBoundingClientRect().top + window.scrollY - off, behavior:'smooth' }); return; }
+      if(++n < 40) setTimeout(buscar, 100);
+    })();
+  }
+  function armar(){
+    if(!document.body || document.getElementById('nav-banner')) return;
+    var a = document.createElement('a');
+    a.id = 'nav-banner'; a.href = '#cafe';
+    a.innerHTML = '<img src="iconos/nav-gorro.png" alt="" onerror="this.remove()">'
+      + '<span><b>Navidad con Cake</b> Preventa abierta</span>'
+      + '<span class="nav-ir">Ver productos →</span>';
+    a.addEventListener('click', function(e){
+      if(vista() === 'cafe'){ e.preventDefault(); irNavidad(); }
+      else { try{ sessionStorage.setItem('cake-ir', 's-navidad'); }catch(_){} }
+    });
+    var luces = document.createElement('div'); luces.id = 'nav-luces'; luces.setAttribute('aria-hidden', 'true');
+    var col = ['#C8372D', '#E9B44C', '#2F7A45'], nl = Math.max(8, Math.min(34, Math.round(window.innerWidth / 42))), h = '';
+    for(var i = 0; i < nl; i++) h += '<i style="--c:' + col[i % 3] + ';--r:' + (-(i * 0.37) % 1.7).toFixed(2) + 's"></i>';
+    luces.innerHTML = h;
+    var nieve = document.createElement('div'); nieve.id = 'nav-nieve'; nieve.setAttribute('aria-hidden', 'true');
+    var nn = window.innerWidth < 700 ? 16 : 30, tonos = ['#fff', '#fff', '#fff', '#F0D4AA', '#fff'], f = '';
+    for(var k = 0; k < nn; k++){
+      var s = 4 + Math.random() * 7, d = 9 + Math.random() * 10;
+      f += '<i style="--x:' + (Math.random() * 100).toFixed(1) + '%;--s:' + s.toFixed(1) + 'px;--o:' + (0.55 + Math.random() * 0.4).toFixed(2)
+        + ';--d:' + d.toFixed(1) + 's;--r:' + (-Math.random() * d).toFixed(1) + 's;--dx:' + (Math.random() * 80 - 40).toFixed(0) + 'px;--c:' + tonos[k % tonos.length] + '"></i>';
+    }
+    nieve.innerHTML = f;
+    document.body.insertBefore(luces, document.body.firstChild);
+    document.body.insertBefore(a, luces);
+    document.body.appendChild(nieve);
+    if(vista() === 'cafe'){
+      var p = null;
+      try{ p = sessionStorage.getItem('cake-ir'); sessionStorage.removeItem('cake-ir'); }catch(_){}
+      if(p) setTimeout(irNavidad, 450);
+    }
+  }
+  if(document.body) armar(); else document.addEventListener('DOMContentLoaded', armar);
+})();
+</script>
+<!-- NAVIDAD-FIN -->
 </template>
 <template id="t-tortas">
 <meta charset="utf-8">
@@ -5332,6 +5474,82 @@ dialog.lb.lb-plano{position:fixed; z-index:120; left:50%; top:50%; transform:tra
   }
 })();
 </script>
+
+<!-- NAVIDAD-INICIO · banner, luces y nieve de Navidad. Para sacarlo en enero: borrar desde esta línea hasta NAVIDAD-FIN (el bloque está 3 veces: inicio, café y tortas) -->
+<style>
+#nav-banner{display:flex; align-items:center; justify-content:center; gap:6px 12px; flex-wrap:wrap; flex:none; padding:9px 14px; position:relative; z-index:40;
+  background:linear-gradient(90deg,#7E1F22,#A32B2B 50%,#7E1F22); color:#FAF4EC; text-decoration:none; text-align:center;
+  font:600 11.5px/1.3 'Montserrat',system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase; box-shadow:0 8px 20px -12px rgba(58,20,20,.8);}
+#nav-banner img{width:28px; height:28px; object-fit:contain; animation:nav-mece 2.8s ease-in-out infinite alternate;}
+#nav-banner b{font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:18px; letter-spacing:0; text-transform:none; color:#F0D4AA; margin-right:4px;}
+#nav-banner .nav-ir{background:#F0D4AA; color:#7E1F22; border-radius:999px; padding:5px 13px; font-size:10.5px; letter-spacing:.1em; font-weight:700; position:relative; overflow:hidden;}
+#nav-banner .nav-ir::after{content:''; position:absolute; inset:0; background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.7) 50%,transparent 70%); transform:translateX(-130%); animation:nav-brillo 3.6s ease-in-out infinite;}
+#nav-luces{display:flex; justify-content:space-around; align-items:flex-start; height:18px; margin-bottom:-18px; flex:none; position:relative; z-index:39; pointer-events:none;
+  border-top:1.5px solid rgba(58,46,36,.4);}
+#nav-luces i{width:8px; height:11px; margin-top:2px; border-radius:50% 50% 50% 50%/38% 38% 62% 62%; background:var(--c); box-shadow:0 0 9px 2px var(--c);
+  animation:nav-titila 1.7s ease-in-out var(--r,0s) infinite alternate;}
+#nav-nieve{position:fixed; inset:0; z-index:55; pointer-events:none; overflow:hidden;}
+#nav-nieve i{position:absolute; top:-16px; left:var(--x); width:var(--s); height:var(--s); border-radius:50%; background:var(--c,#fff); opacity:var(--o);
+  box-shadow:0 1px 3px rgba(58,46,36,.32); animation:nav-cae var(--d) linear var(--r) infinite; will-change:transform;}
+section#s-navidad .cat-head h2{color:#8A2B2B;}
+@keyframes nav-cae{ from{transform:translate3d(0,-20px,0);} to{transform:translate3d(var(--dx),106vh,0);} }
+@keyframes nav-titila{ from{opacity:.35; filter:brightness(.8);} to{opacity:1; filter:brightness(1.25);} }
+@keyframes nav-mece{ from{transform:rotate(-9deg);} to{transform:rotate(9deg);} }
+@keyframes nav-brillo{ 0%,55%{transform:translateX(-130%);} 100%{transform:translateX(130%);} }
+@media (max-width:520px){ #nav-banner{font-size:10px; padding:8px 10px; gap:5px 8px;} #nav-banner b{font-size:16px;} #nav-banner img{width:24px; height:24px;} }
+@media (prefers-reduced-motion:reduce){ #nav-nieve{display:none;} #nav-banner img, #nav-banner .nav-ir::after, #nav-luces i{animation:none;} }
+@media print{ #nav-banner, #nav-luces, #nav-nieve{display:none !important;} }
+</style>
+<script>
+(function(){
+  if(document.getElementById('nav-banner')) return;
+  function vista(){ return window.CAKE_VISTA || 'inicio'; }
+  function irNavidad(){
+    var n = 0;
+    (function buscar(){
+      var s = document.getElementById('s-navidad');
+      if(s){ var hd = document.querySelector('header.top'), fl = document.querySelector('.filtros');
+        var off = (hd ? hd.getBoundingClientRect().height : 60) + (fl ? fl.offsetHeight : 100) + 22;
+        window.scrollTo({ top: s.getBoundingClientRect().top + window.scrollY - off, behavior:'smooth' }); return; }
+      if(++n < 40) setTimeout(buscar, 100);
+    })();
+  }
+  function armar(){
+    if(!document.body || document.getElementById('nav-banner')) return;
+    var a = document.createElement('a');
+    a.id = 'nav-banner'; a.href = '#cafe';
+    a.innerHTML = '<img src="iconos/nav-gorro.png" alt="" onerror="this.remove()">'
+      + '<span><b>Navidad con Cake</b> Preventa abierta</span>'
+      + '<span class="nav-ir">Ver productos →</span>';
+    a.addEventListener('click', function(e){
+      if(vista() === 'cafe'){ e.preventDefault(); irNavidad(); }
+      else { try{ sessionStorage.setItem('cake-ir', 's-navidad'); }catch(_){} }
+    });
+    var luces = document.createElement('div'); luces.id = 'nav-luces'; luces.setAttribute('aria-hidden', 'true');
+    var col = ['#C8372D', '#E9B44C', '#2F7A45'], nl = Math.max(8, Math.min(34, Math.round(window.innerWidth / 42))), h = '';
+    for(var i = 0; i < nl; i++) h += '<i style="--c:' + col[i % 3] + ';--r:' + (-(i * 0.37) % 1.7).toFixed(2) + 's"></i>';
+    luces.innerHTML = h;
+    var nieve = document.createElement('div'); nieve.id = 'nav-nieve'; nieve.setAttribute('aria-hidden', 'true');
+    var nn = window.innerWidth < 700 ? 16 : 30, tonos = ['#fff', '#fff', '#fff', '#F0D4AA', '#fff'], f = '';
+    for(var k = 0; k < nn; k++){
+      var s = 4 + Math.random() * 7, d = 9 + Math.random() * 10;
+      f += '<i style="--x:' + (Math.random() * 100).toFixed(1) + '%;--s:' + s.toFixed(1) + 'px;--o:' + (0.55 + Math.random() * 0.4).toFixed(2)
+        + ';--d:' + d.toFixed(1) + 's;--r:' + (-Math.random() * d).toFixed(1) + 's;--dx:' + (Math.random() * 80 - 40).toFixed(0) + 'px;--c:' + tonos[k % tonos.length] + '"></i>';
+    }
+    nieve.innerHTML = f;
+    document.body.insertBefore(luces, document.body.firstChild);
+    document.body.insertBefore(a, luces);
+    document.body.appendChild(nieve);
+    if(vista() === 'cafe'){
+      var p = null;
+      try{ p = sessionStorage.getItem('cake-ir'); sessionStorage.removeItem('cake-ir'); }catch(_){}
+      if(p) setTimeout(irNavidad, 450);
+    }
+  }
+  if(document.body) armar(); else document.addEventListener('DOMContentLoaded', armar);
+})();
+</script>
+<!-- NAVIDAD-FIN -->
 </template>
 </head>
 <body>
@@ -5356,6 +5574,72 @@ dialog.lb.lb-plano{position:fixed; z-index:120; left:50%; top:50%; transform:tra
     <p class="estado" id="estado" aria-live="polite"><i></i><span>…</span></p>
   </header>
 
+  <!-- NAVIDAD-COMBOS-INICIO · sección de combos navideños del inicio. En enero se borra desde acá hasta NAVIDAD-COMBOS-FIN -->
+  <section class="navc" aria-label="Combos navideños">
+    <div class="navc-head">
+      <div class="navc-k">Navidad 2026</div>
+      <h2>Combos <em>navideños</em></h2>
+      <p>Para regalar o para tu mesa de Nochebuena. Deslizá y elegí el tuyo.</p>
+    </div>
+    <div class="navc-rail">
+      <button class="navc-fl izq" type="button" aria-label="Anterior">‹</button>
+      <div class="navc-scroll" tabindex="0">
+      <article class="navc-card">
+        <img src="fotos-cafe/navidad-combo-caja-grande.jpeg" alt="Caja navideña grande" loading="lazy" width="720" height="900">
+        <div class="navc-tx">
+          <h3>Caja navideña <em>grande</em></h3>
+          <div class="navc-pr">$55.000</div>
+          <p>Pan dulce de 500 g, sidra 1888, budín chico, turrones, garrapiñada, galletitas de jengibre y copa de vidrio. Todo listo para brindar.</p>
+          <a class="navc-btn" href="https://wa.me/5493794009517?text=%C2%A1Hola%20Cake%21%20Quiero%20encargar%20la%20Caja%20navide%C3%B1a%20grande%20%28%2455.000%29." target="_blank" rel="noopener">Encargar por WhatsApp</a>
+        </div>
+      </article>
+      <article class="navc-card">
+        <img src="fotos-cafe/navidad-combo-caja-mediana.jpeg" alt="Caja navideña mediana" loading="lazy" width="720" height="900">
+        <div class="navc-tx">
+          <h3>Caja navideña <em>mediana</em></h3>
+          <div class="navc-pr">$30.000</div>
+          <p>Chandon mini, mini pan dulce, budín chico y garrapiñada. Chiquita pero con todo, ideal para regalar.</p>
+          <a class="navc-btn" href="https://wa.me/5493794009517?text=%C2%A1Hola%20Cake%21%20Quiero%20encargar%20la%20Caja%20navide%C3%B1a%20mediana%20%28%2430.000%29." target="_blank" rel="noopener">Encargar por WhatsApp</a>
+        </div>
+      </article>
+      <article class="navc-card">
+        <img src="fotos-cafe/navidad-combo-bandeja.jpeg" alt="Bandeja navideña" loading="lazy" width="720" height="900">
+        <div class="navc-tx">
+          <h3>Bandeja <em>navideña</em></h3>
+          <div class="navc-pr">$65.000</div>
+          <p>Pan dulce de 1 kg, sidra 1888, budín mediano, turrón de almendras y de chocolate, garrapiñada y galletitas de jengibre, en bandeja de regalo.</p>
+          <a class="navc-btn" href="https://wa.me/5493794009517?text=%C2%A1Hola%20Cake%21%20Quiero%20encargar%20la%20Bandeja%20navide%C3%B1a%20%28%2465.000%29." target="_blank" rel="noopener">Encargar por WhatsApp</a>
+        </div>
+      </article>
+      <article class="navc-card">
+        <img src="fotos-cafe/navidad-combo-bolsa.jpeg" alt="Bolsa navideña" loading="lazy" width="720" height="900">
+        <div class="navc-tx">
+          <h3>Bolsa <em>navideña</em></h3>
+          <div class="navc-pr">$20.000 · $18.000</div>
+          <p>Pan dulce de 600 g en bolsa de tela navideña, que después queda para reusar. De frutas ($20.000) o de chocolate ($18.000).</p>
+          <a class="navc-btn" href="https://wa.me/5493794009517?text=%C2%A1Hola%20Cake%21%20Quiero%20encargar%20la%20Bolsa%20navide%C3%B1a." target="_blank" rel="noopener">Encargar por WhatsApp</a>
+        </div>
+      </article>
+      <article class="navc-card">
+        <img src="fotos-cafe/navidad-combo-pan-dulces.jpeg" alt="Pan dulces caseros" loading="lazy" width="720" height="900">
+        <div class="navc-tx">
+          <h3>Pan dulces <em>caseros</em></h3>
+          <div class="navc-pr">desde $9.500</div>
+          <p>1 kg: frutas $21.000 · chips de chocolate $18.000. 600 g: frutas $11.800 · chips de chocolate $9.500.</p>
+          <a class="navc-btn" href="https://wa.me/5493794009517?text=%C2%A1Hola%20Cake%21%20Quiero%20encargar%20pan%20dulce." target="_blank" rel="noopener">Encargar por WhatsApp</a>
+        </div>
+      </article>
+      </div>
+      <button class="navc-fl der" type="button" aria-label="Siguiente">›</button>
+    </div>
+    <ol class="navc-pasos">
+      <li><b>1</b> Elegí tu combo y escribinos</li>
+      <li><b>2</b> Señá el 50 %</li>
+      <li><b>3</b> Retiralo desde el 15/12</li>
+    </ol>
+  </section>
+  <!-- NAVIDAD-COMBOS-FIN -->
+
   <div class="puertas">
     <a class="puerta cafe" href="#cafe">
       <div class="foto"><img src="fotos-cafe/combo cafe + chipa baston.jpeg" alt="Café con chipá"></div>
@@ -5377,6 +5661,94 @@ dialog.lb.lb-plano{position:fixed; z-index:120; left:50%; top:50%; transform:tra
     </a>
   </div>
 </div>
+
+<!-- NAVIDAD-INICIO · banner, luces y nieve de Navidad. Para sacarlo en enero: borrar desde esta línea hasta NAVIDAD-FIN (el bloque está 3 veces: inicio, café y tortas) -->
+<style>
+#nav-banner{display:flex; align-items:center; justify-content:center; gap:6px 12px; flex-wrap:wrap; flex:none; padding:9px 14px; position:relative; z-index:40;
+  background:linear-gradient(90deg,#7E1F22,#A32B2B 50%,#7E1F22); color:#FAF4EC; text-decoration:none; text-align:center;
+  font:600 11.5px/1.3 'Montserrat',system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase; box-shadow:0 8px 20px -12px rgba(58,20,20,.8);}
+#nav-banner img{width:28px; height:28px; object-fit:contain; animation:nav-mece 2.8s ease-in-out infinite alternate;}
+#nav-banner b{font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:18px; letter-spacing:0; text-transform:none; color:#F0D4AA; margin-right:4px;}
+#nav-banner .nav-ir{background:#F0D4AA; color:#7E1F22; border-radius:999px; padding:5px 13px; font-size:10.5px; letter-spacing:.1em; font-weight:700; position:relative; overflow:hidden;}
+#nav-banner .nav-ir::after{content:''; position:absolute; inset:0; background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.7) 50%,transparent 70%); transform:translateX(-130%); animation:nav-brillo 3.6s ease-in-out infinite;}
+#nav-luces{display:flex; justify-content:space-around; align-items:flex-start; height:18px; margin-bottom:-18px; flex:none; position:relative; z-index:39; pointer-events:none;
+  border-top:1.5px solid rgba(58,46,36,.4);}
+#nav-luces i{width:8px; height:11px; margin-top:2px; border-radius:50% 50% 50% 50%/38% 38% 62% 62%; background:var(--c); box-shadow:0 0 9px 2px var(--c);
+  animation:nav-titila 1.7s ease-in-out var(--r,0s) infinite alternate;}
+#nav-nieve{position:fixed; inset:0; z-index:55; pointer-events:none; overflow:hidden;}
+#nav-nieve i{position:absolute; top:-16px; left:var(--x); width:var(--s); height:var(--s); border-radius:50%; background:var(--c,#fff); opacity:var(--o);
+  box-shadow:0 1px 3px rgba(58,46,36,.32); animation:nav-cae var(--d) linear var(--r) infinite; will-change:transform;}
+section#s-navidad .cat-head h2{color:#8A2B2B;}
+@keyframes nav-cae{ from{transform:translate3d(0,-20px,0);} to{transform:translate3d(var(--dx),106vh,0);} }
+@keyframes nav-titila{ from{opacity:.35; filter:brightness(.8);} to{opacity:1; filter:brightness(1.25);} }
+@keyframes nav-mece{ from{transform:rotate(-9deg);} to{transform:rotate(9deg);} }
+@keyframes nav-brillo{ 0%,55%{transform:translateX(-130%);} 100%{transform:translateX(130%);} }
+@media (max-width:520px){ #nav-banner{font-size:10px; padding:8px 10px; gap:5px 8px;} #nav-banner b{font-size:16px;} #nav-banner img{width:24px; height:24px;} }
+@media (prefers-reduced-motion:reduce){ #nav-nieve{display:none;} #nav-banner img, #nav-banner .nav-ir::after, #nav-luces i{animation:none;} }
+@media print{ #nav-banner, #nav-luces, #nav-nieve{display:none !important;} }
+</style>
+<script>
+(function(){
+  if(document.getElementById('nav-banner')) return;
+  function vista(){ return window.CAKE_VISTA || 'inicio'; }
+  function irNavidad(){
+    var n = 0;
+    (function buscar(){
+      var s = document.getElementById('s-navidad');
+      if(s){ var hd = document.querySelector('header.top'), fl = document.querySelector('.filtros');
+        var off = (hd ? hd.getBoundingClientRect().height : 60) + (fl ? fl.offsetHeight : 100) + 22;
+        window.scrollTo({ top: s.getBoundingClientRect().top + window.scrollY - off, behavior:'smooth' }); return; }
+      if(++n < 40) setTimeout(buscar, 100);
+    })();
+  }
+  function armar(){
+    if(!document.body || document.getElementById('nav-banner')) return;
+    var a = document.createElement('a');
+    a.id = 'nav-banner'; a.href = '#cafe';
+    a.innerHTML = '<img src="iconos/nav-gorro.png" alt="" onerror="this.remove()">'
+      + '<span><b>Navidad con Cake</b> Preventa abierta</span>'
+      + '<span class="nav-ir">Ver productos →</span>';
+    a.addEventListener('click', function(e){
+      if(vista() === 'cafe'){ e.preventDefault(); irNavidad(); }
+      else { try{ sessionStorage.setItem('cake-ir', 's-navidad'); }catch(_){} }
+    });
+    var luces = document.createElement('div'); luces.id = 'nav-luces'; luces.setAttribute('aria-hidden', 'true');
+    var col = ['#C8372D', '#E9B44C', '#2F7A45'], nl = Math.max(8, Math.min(34, Math.round(window.innerWidth / 42))), h = '';
+    for(var i = 0; i < nl; i++) h += '<i style="--c:' + col[i % 3] + ';--r:' + (-(i * 0.37) % 1.7).toFixed(2) + 's"></i>';
+    luces.innerHTML = h;
+    var nieve = document.createElement('div'); nieve.id = 'nav-nieve'; nieve.setAttribute('aria-hidden', 'true');
+    var nn = window.innerWidth < 700 ? 16 : 30, tonos = ['#fff', '#fff', '#fff', '#F0D4AA', '#fff'], f = '';
+    for(var k = 0; k < nn; k++){
+      var s = 4 + Math.random() * 7, d = 9 + Math.random() * 10;
+      f += '<i style="--x:' + (Math.random() * 100).toFixed(1) + '%;--s:' + s.toFixed(1) + 'px;--o:' + (0.55 + Math.random() * 0.4).toFixed(2)
+        + ';--d:' + d.toFixed(1) + 's;--r:' + (-Math.random() * d).toFixed(1) + 's;--dx:' + (Math.random() * 80 - 40).toFixed(0) + 'px;--c:' + tonos[k % tonos.length] + '"></i>';
+    }
+    nieve.innerHTML = f;
+    document.body.insertBefore(luces, document.body.firstChild);
+    document.body.insertBefore(a, luces);
+    document.body.appendChild(nieve);
+    if(vista() === 'cafe'){
+      var p = null;
+      try{ p = sessionStorage.getItem('cake-ir'); sessionStorage.removeItem('cake-ir'); }catch(_){}
+      if(p) setTimeout(irNavidad, 450);
+    }
+  }
+  if(document.body) armar(); else document.addEventListener('DOMContentLoaded', armar);
+})();
+</script>
+<!-- NAVIDAD-FIN -->
+
+<!-- NAVIDAD-COMBOS-INICIO -->
+<script>
+(function(){
+  var s = document.querySelector('.navc-scroll'); if(!s) return;
+  function paso(d){ var c = s.querySelector('.navc-card'); s.scrollBy({left: d * ((c ? c.offsetWidth : 280) + 14), behavior:'smooth'}); }
+  var a = document.querySelector('.navc-fl.izq'), b = document.querySelector('.navc-fl.der');
+  if(a) a.addEventListener('click', function(){ paso(-1); });
+  if(b) b.addEventListener('click', function(){ paso(1); });
+})();
+</script>
+<!-- NAVIDAD-COMBOS-FIN -->
 
 <footer><a href="https://instagram.com/cakealpaso">@cakealpaso</a> · <a href="https://wa.me/5493794009517">WhatsApp</a></footer>
 
